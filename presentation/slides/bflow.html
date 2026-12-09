@@ -1,0 +1,30 @@
+<section id="bflow">
+<div class="head">
+<p class="tag b">방식 B · optimizer.py</p>
+<h2>3AC 최적화 전체 흐름</h2>
+</div>
+<div class="row in" style="--i:0; align-items:center; gap:20px; margin-top:24px;">
+<div class="stage" style="width:230px; flex:0 0 auto; justify-content:center;"><p class="sname">최적화 전 3AC</p><p class="sfile">STEM.tac 복사본</p></div>
+<p class="arrow">→</p>
+<div class="card" style="flex:0 0 auto; width:440px; padding:24px 28px; gap:12px; border:3px dashed var(--blue);">
+<p class="label" style="font-weight:700; color:var(--blue-d);">함수마다</p>
+<div class="stage b"><p class="sname">① 기본 최적화</p><p class="sdesc">바뀌지 않을 때까지 반복</p></div>
+<p class="arrow" style="font-size:26px; line-height:1;">↓</p>
+<div class="stage b"><p class="sname">② 루프 최적화</p><p class="sdesc">루프 불변식 이동</p></div>
+<p class="arrow" style="font-size:26px; line-height:1;">↓</p>
+<div class="stage b"><p class="sname">① 기본 최적화</p><p class="sdesc">새로 생긴 기회 정리</p></div>
+</div>
+<p class="arrow">→</p>
+<div class="card" style="flex:1; padding:24px 28px; gap:12px; border:3px dashed var(--blue);">
+<p class="label" style="font-weight:700; color:var(--blue-d);">프로그램 전체</p>
+<div class="stage b"><p class="sname">③ 함수 호출 최적화</p>
+<p class="sdesc">1. 상수 인자 호출 사전 계산</p>
+<p class="sdesc">2. 함수 인라이닝</p>
+<p class="sdesc">3. 호출되지 않는 함수 제거</p></div>
+<p style="font-size:24px; font-weight:700; color:var(--blue-d); line-height:1.4;">↺ 1·2에서 바뀐 함수는<br>&#160;&#160;&#160;&#160;①→②→① 을 다시 거침</p>
+</div>
+<p class="arrow">→</p>
+<div class="stage" style="width:230px; flex:0 0 auto; justify-content:center;"><p class="sname">Main.j 생성</p><p class="sfile">jgen.py</p></div>
+</div>
+<aside>3AC 최적화의 전체 흐름입니다. 최적화 전 3AC의 복사본을 받아서, 먼저 함수마다 기본 최적화를 반복하고, 루프 최적화를 적용한 뒤, 기본 최적화를 다시 실행해 새로 생긴 기회를 정리합니다. 그다음 프로그램 전체를 보고 함수 호출 최적화를 적용합니다. 상수 인자 호출을 미리 계산하고, 작은 함수를 인라이닝하고, 더 이상 호출되지 않는 함수를 제거합니다. 이 과정에서 바뀐 함수는 다시 함수 단위 최적화를 거칩니다. 마지막으로 jgen.py가 Main.j를 만듭니다. 각 단계를 차례로 설명드리겠습니다.</aside>
+</section>

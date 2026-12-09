@@ -1,0 +1,28 @@
+<section id="apath">
+<div class="head">
+<p class="tag a">방식 A · evaluator.py</p>
+<h2>컴파일 시점 평가</h2>
+</div>
+<div class="row" style="align-items:stretch;">
+<div class="col grow in" style="--i:0; width:780px;">
+<div class="card">
+<h3>실행 방법</h3>
+<p style="font-size:26px;">3AC를 파이썬 함수로 번역한 뒤 실행 (함수 하나당 파이썬 함수 하나, 기본 블록당 분기 하나)</p>
+</div>
+<div class="card">
+<h3>실행 제한</h3>
+<p style="font-size:26px;">명령 15만 개, 호출 깊이 6,000, 출력 6만 자. 하나라도 넘으면 평가를 중단하고 방식 B 사용</p>
+</div>
+<div class="card">
+<h3>결과 재사용</h3>
+<p style="font-size:26px;">출력이 없는 재귀 함수는 같은 인자에 대해 결과를 저장해 재사용</p>
+</div>
+</div>
+<div class="col grow in" style="--i:1; width:800px;">
+<p class="code light">fn fib(n: i32) -&gt; i32 {<br>&#160;&#160;if n &lt; 2 { return n; }<br>&#160;&#160;return fib(n-1) + fib(n-2);<br>}<br>fn main() { print(fib(40)); }</p>
+<p style="font-size:28px;color:var(--soft);text-align:center;transform:translate(-3px, 55px)">↓ 생성된 Main</p>
+<p class="code light" style="transform:translate(3px, 101px)">getstatic System.out<br>ldc 102334155<br>invokevirtual println(I)V<br>return</p>
+</div>
+</div>
+<aside>방식 A를 담당하는 evaluator.py입니다. 3AC를 한 명령씩 해석하면 느리기 때문에, 파이썬 함수로 번역한 뒤 실행합니다. 무한 루프나 긴 실행에 대비해 명령 15만 개, 호출 깊이 6천, 출력 6만 자의 제한을 두었고, 하나라도 넘으면 방식 B로 넘어갑니다. 또 출력이 없는 재귀 함수는 같은 인자에 항상 같은 값을 돌려주므로 결과를 저장해 재사용합니다. 그래서 오른쪽 fib(40)도 컴파일 중에 계산이 끝나고, 생성된 Main은 상수 하나를 출력하는 코드가 됩니다. (질문 시) 컴파일 중 평가는 조교님께 허용 여부를 확인받았습니다.</aside>
+</section>

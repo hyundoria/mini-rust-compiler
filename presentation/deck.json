@@ -1,0 +1,66 @@
+{
+  "v": 5,
+  "attachments": {},
+  "createdOnFiles": {
+    "at": "2026-12-05T14:33:59Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    },
+    "noto-sans-kr": {
+      "family": "Noto Sans KR",
+      "href": "https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "format": {
+    "shared": [
+      "project/deck.css"
+    ],
+    "v": 1
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "intro",
+    "pipeline",
+    "insight",
+    "apath",
+    "bflow",
+    "bfix",
+    "bfunc",
+    "bprog",
+    "why",
+    "choice",
+    "cases",
+    "result",
+    "qa"
+  ],
+  "sections": {
+    "s1": {
+      "description": "개요: 컴파일러 구성과 설계 배경",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "컴파일 시점 평가 (방식 A)",
+      "start": "apath"
+    },
+    "s3": {
+      "description": "3AC 최적화 (방식 B)",
+      "start": "bflow"
+    },
+    "s4": {
+      "description": "두 방식의 결합과 선택",
+      "start": "why"
+    },
+    "s5": {
+      "before": null,
+      "description": "결과",
+      "start": "result"
+    }
+  },
+  "title": "Mini-Rust 컴파일러 최적화 발표"
+}
