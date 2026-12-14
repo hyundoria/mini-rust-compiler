@@ -7,7 +7,7 @@ Mini-Rust 소스를 JVM class로 컴파일하는 컴파일러와 최적화 발�
 | 폴더 | 내용 |
 |---|---|
 | `compiler/` | 최종 제출본 (#186) 소스 |
-| `presentation/` | 발표 슬라이드 원본 (`deck.json`, `deck.css`, `slides/*.html`, 발표자 노트는 각 슬라이드의 `<aside>`) |
+| `presentation/` | 발표 자료 (`Mini-Rust 컴파일러 최적화 발표.pptx`) |
 
 ## 실행
 
@@ -32,6 +32,3 @@ Mini-Rust 소스를 JVM class로 컴파일하는 컴파일러와 최적화 발�
 | #136 방식 B만 | 85.3 | 74.4 | 93.9 | 99.5 |
 | #186 최종 제출 (A + B) | 91.9 | 84.6 | 98.8 | 99.7 |
 
-## 발표 슬라이드 순서
-
-1 cover · 2 intro · 3 pipeline · 4 insight · 5 apath · 6 bflow · 7 bfix · 8 bfunc · 9 bprog · 10 why · 11 choice · 12 cases · 13 result · 14 qa
